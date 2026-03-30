@@ -1,0 +1,21 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Register User
+  link(rel='stylesheet' href='/css/style.css')
+.nav-set
+  nav.navbar
+    .logo
+      | ParkEase
+    ul.nav-links
+      li
+        a(href='/registerBattery') Battery Section
+      li
+        a(href='/tyreServices') Tyre Clinic
+      li
+        a(href='/manager') Manager Dashboard
+    .nav-right
+      span.user-role Admin
+      a.logout-btn(href='/auth/logout') Logout
+block content   
