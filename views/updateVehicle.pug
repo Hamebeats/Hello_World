@@ -21,7 +21,7 @@ head
         | Vehicle Registration
       p.mb-0.small.text-white-50 Update vehicles
     .card-body.p-4.p-md-5
-      form#vehicleRegistrationForm(method='post' action=`/vehicles/update/${vehicle._id}` enctype='multipart/form-data')
+      form#vehicleRegistrationForm(method='post' action=`/vehicles/update/${vehicle._id}`)
         h5.text-primary.mb-3.border-bottom.pb-2 Driver Details
         .row.mb-4
           .col-md-6.mb-3.mb-md-0

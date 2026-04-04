@@ -1,12 +1,14 @@
-extends layout2
+extends layout
 block content 
     .admin-dashboard
     .admin-dashboard1
         .registerUser
         h1 Administrator Dashboard
-        a(href='registerUser.html')
-            button.btn-submit Register User
-        .summary-cards
+        .text-center.mt-4
+            p.mb-0.text-muted
+              a.text-decoration-none.fw-semibold(href='/auth/signup')
+                button.btn-submit Register User    
+    .stats
         .card
             h3 Parking Revenue
             p#parkingTotal 0 UGX
@@ -19,17 +21,26 @@ block content
         .card.grand
             h3 Total Revenue
             p#grandTotal 0 UGX
-        .table-section
-        h2 All Vehicles
-        table
-            thead
+    .table-section
+    h2 All Vehicles
+    table
+        thead
             tr
-                th Number Plate
-                th Vehicle Type
-                th Check In
-                th Status
-                th Parking Fee
-                th Battery Hire
-                th Tyre Clinic
-            tbody#vehicleTableBody
-    script(src='javaScript/report.js')
+                th First Name
+                th Last Name
+                th Email
+                th PhoneNumber
+                th Role
+        tbody
+            if users.length 
+                each user in users 
+                    tr
+                        td #{user.firstName}
+                        td #{user.lastName}
+                        td #{user.email}
+                        td #{user.phoneNumber}
+                        td #{user.role}
+            else 
+                tr 
+                    td No users found 
+        script(src='javaScript/report.js')

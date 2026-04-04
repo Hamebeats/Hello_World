@@ -14,9 +14,8 @@ require("dotenv").config();
 const indexRoutes = require("./routes/indexRoutes");
 const authRoutes = require("./routes/authRoutes");
 const vehicleRoutes = require("./routes/vehicleRoutes");
-const batteryRoutes = require("./routes/batteryRoutes");
+const managerRoutes = require("./routes/managerRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
-const tyreRoutes = require("./routes/tyreRoutes");
 
 
 // 2.Instantiations
@@ -69,9 +68,8 @@ app.use((req, res, next) => {
 app.use("/", indexRoutes);
 app.use("/auth", authRoutes);
 app.use("/", vehicleRoutes);
-app.use("/", batteryRoutes);
+app.use("/", managerRoutes);
 app.use("/", dashboardRoutes);
-app.use("/", tyreRoutes);
 
 //non existant routes regardless of the method used(get, post, put, delete) will be caught by this middleware
 // This will always the last endpoint in this file

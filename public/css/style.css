@@ -279,9 +279,10 @@ select:focus {
 }
 
 table {
+    margin-top: 20px;
+    height: 80vh;
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
 }
 
 thead {
@@ -799,10 +800,7 @@ select {
     box-shadow: 0 6px 18px rgba(0,0,0,0.08);
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
+
 
 thead {
     background: #ff7a00;
@@ -909,3 +907,4 @@ body .register-user {
 #registrationForm p {
     padding-top: 0px;
 }
+

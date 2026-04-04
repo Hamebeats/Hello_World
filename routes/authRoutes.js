@@ -14,7 +14,7 @@ router.post("/signup", async (req, res) => {
     console.log(req.body);
     const newUser = new Registration(req.body);
     await Registration.register(newUser, req.body.password);
-    res.redirect("/auth/login");
+    res.redirect("/admin");
   } catch (error) {
     console.error(error)
     res.send("Not able to send user to the database")
@@ -26,14 +26,14 @@ router.get("/login", (req, res) => {
 });
 
 router.post("/login", passport.authenticate("local", {
-  failureRedirect: "/login"
+  failureRedirect: "/auth/login"
 }), (req, res) => {
   if(req.user.role === "Admin") {
     res.redirect("/admin")
   } else if(req.user.role === "Manager") {
     res.redirect("/manager")
   } else if(req.user.role === "Attendant") {
-    res.redirect("/signout")
+    res.redirect("/attendant")
   } else {
     res.redirect("/");
   } 
